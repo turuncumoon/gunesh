@@ -77,15 +77,21 @@ function farmer(x,y,t,moving,dir){
   oval(0,-15,6,5,'#9463ae');
   poly([[-5,-14],[5,-14],[10+sway,-6],[6,-5],[-2,-4],[-10+sway,-6]],'#87519e');
   poly([[-3,-13],[2,-13],[6+sway,-6],[-4+sway,-6]],'#b281cd');
-  rect(-5,-14,10,2,'#e0aedc');rect(-2,-14,3,2,'#ffdb98');
+  // Layered skirt, embroidered hem and a violet sash.
+  poly([[-4,-13],[-1,-13],[-3+sway,-6],[-7+sway,-6]],'#c799df');
+  poly([[2,-12],[4,-12],[8+sway,-6],[5+sway,-6]],'#a674c4');
+  for(let j=-7;j<=7;j+=3){rect(j+sway,-6,2,1,'#e8c5dd');rect(j+sway,-7,1,1,'#f6d8a6')}
+  rect(-5,-14,10,2,'#d6a4d5');rect(-2,-14,3,2,'#ffdb98');
   if(back){oval(sway,-22,9,13,'#efbe66');oval(sway-3,-23,4,11,'#ffda85');rect(4+sway,-25,1,13,'#d69b50')}
   else{
     oval(1,-24,8,7,'#ffceab');oval(-7+sway,-22,3,11,'#efbc61');oval(8+sway,-21,2,9,'#e8b15b');
     oval(-1,-31,8,4,'#fad47b');poly([[-8,-31],[3,-32],[0,-28],[-5,-25],[-8,-24]],'#ffe29a');
-    for(const side of [-1,1]){const ex=side*3+(dir==='down'?0:2);rect(ex,-25,2,t%4.8>4.61?1:3,'#524052');rect(ex+side,-21,2,1,'#f19c99')}
-    rect(1,-20,2,1,'#ae6969')
+    for(const side of [-1,1]){const ex=side*3+(dir==='down'?0:2);rect(ex,-27,3,1,'#b47f56');rect(ex,-25,3,1,'#54384e');
+      if(t%4.8<=4.61){rect(ex,-24,3,2,'#fff1dd');rect(ex+1,-24,2,2,'#547177');rect(ex+1,-24,1,1,'#fff9eb')}
+      rect(ex+side,-21,2,1,'#f19c99')}
+    rect(1,-22,1,1,'#e9a38f');rect(0,-20,3,1,'#b46c77');rect(1,-19,1,1,'#ffd5ba');rect(-5,-29,3,1,'#fff1b2');rect(-8+sway,-20,1,5,'#ffdc89')
   }
-  oval(7,-30,2,2,'#ab7dc0');oval(10,-31,2,2,'#d2a6dc');rect(8,-31,2,2,'#fff0b7');g.restore()
+  oval(7,-30,2,2,'#ab7dc0');oval(10,-31,2,2,'#d2a6dc');rect(8,-31,2,2,'#fff0b7');rect(10,-29,1,4,'#c593cb');g.restore()
 }
 function chicken(x,y,t,facing,cream){
   g.save();g.translate(Math.round(x),Math.round(y));g.scale(facing,1);
@@ -98,7 +104,7 @@ function chicken(x,y,t,facing,cream){
   oval(-2,-5,3,2,cream?'#efc27e':'#efdac3');g.restore()
 }
 function gardenLife(t){
-  for(let i=0;i<2;i++){let a=t*.45+i*2.7;chicken(547+20*i+Math.sin(a)*11,280+i*7+Math.sin(a*.7)*3,t+i,Math.cos(a)>0?1:-1,i===1)}
+  for(let i=0;i<2;i++){let id=i?'gold':'white',a=t*.45+i*2.7,p=animalPosition(id,t),happy=selectedAnimal===id&&t*1000<playUntil;chicken(p.x,p.y-(happy?Math.abs(Math.sin(t*8))*4:0),t+i,Math.cos(a)>0?1:-1,i===1);if(happy){rect(p.x-2,p.y-21,2,2,'#de7295');rect(p.x+1,p.y-21,2,2,'#de7295');rect(p.x-1,p.y-19,3,2,'#f288a1')}}
   for(let i=0;i<9;i++){let x=65+(i*71)%590+Math.sin(t*.7+i)*8,y=188+(i*37)%115+Math.sin(t*1.5+i)*3;
     const w=Math.sin(t*9+i)>0?3:1;rect(x-w,y-2,w,3,i%2?'#ff95b0':'#ffd668');rect(x+1,y-3,w,3,i%2?'#d480c1':'#ffa963');rect(x,y,1,2,'#836d63')}
 }
@@ -113,7 +119,8 @@ function drawMill(t){
   g.save();g.translate(x,y-16);g.rotate(t*(weather(farm.day).type==='wind'?1.5:.45));for(let i=0;i<4;i++){rect(0,-12,1,12,'#a7816d');rect(1,-12,3,8,'#fff3d3');g.rotate(Math.PI/2)}g.restore()
 }
 function drawCat(t){
-  const x=193+Math.round(Math.sin(t*.32)*9), y=234;
+  const p=animalPosition('cat',t),x=p.x,y=p.y;
+  if(t>0&&t*1000<playUntil&&selectedAnimal==='cat'&&yarnPlay){const bx=x+12+Math.sin(t*8)*4;oval(bx,y-2,3,3,'#b58bd3');rect(bx-2,y-3,3,1,'#ecd0df');rect(bx+3,y,5,1,'#ab83bc')}
   g.save();g.translate(x,y);if(Math.cos(t*.32)<0)g.scale(-1,1);
   oval(0,1,8,2,'#ac986a');rect(-8,-8,2,6,'#c77846');rect(-10,-10,3,3,'#ed9954');
   oval(-1,-3,6,4,'#e69a56');rect(-5,0,2,2,'#9d6547');rect(2,0,2,2,'#9d6547');

@@ -7,8 +7,8 @@ icons.push(['...uu.....','..uutu....','..rrrrr...','.rarrarr..','.rrarrrr..','..
 let catHappyUntil=0;
 let tool=0,target=null,job=null,hover=-1,last=0,moving=false,actionUntil=0,saveWarn=false;
 const $=id=>document.getElementById(id),buttons=[];
-names.forEach((name,i)=>{let icon=document.createElement('canvas');icon.width=10;icon.height=9;g=icon.getContext('2d');sprite(icons[i],0,1,1,palette);g=ctx;let btn=document.createElement('button'),im=new Image;im.src=icon.toDataURL();im.alt='';btn.append(im,name);btn.onclick=()=>select(i);$('tools').append(btn);buttons.push(btn)});
-function select(i){tool=i;buttons.forEach((b,k)=>b.setAttribute('aria-pressed',k===i))}
+names.forEach((name,i)=>{let icon=document.createElement('canvas');icon.width=10;icon.height=9;g=icon.getContext('2d');sprite(icons[i],0,1,1,palette);g=ctx;let btn=document.createElement('button'),im=new Image;im.src=icon.toDataURL();im.alt='';btn.append(im,name);btn.onclick=()=>select(i);$(i===1||i===4?'seeds':'tools').append(btn);buttons.push(btn)});
+function select(i){tool=i;$('seeds').previousElementSibling.textContent=i===1||i===4?'Tohumlar · '+names[i]:'Tohumlar';buttons.forEach((b,k)=>b.setAttribute('aria-pressed',k===i))}
 function hud(){resetFeastWeek();$('feast').textContent='Köy sofrası · '+farm.shared.length+'/3';$('weather').textContent=weather(farm.day).label+' · İlkbahar';$('orders').textContent='Siparişler'+(farm.deliveryDay===farm.day?' ✓':'');$('day').textContent='Gün '+farm.day;$('coins').textContent=farm.coins+' akçe';$('bag').textContent=farm.fruit+' domates · '+farm.berries+' çilek · '+farm.eggs+' yumurta'+(farm.honey?' · '+farm.honey+' bal':'')+(basketCount()?' · '+basketCount()+' balık':'')+(dishCount()?' · '+dishCount()+' yemek':'');buttons[1].lastChild.textContent='Domates ('+farm.seeds+')';buttons[4].lastChild.textContent='Çilek ('+farm.berrySeeds+')'}
 function save(){hud();try{localStorage.setItem(storeKey,JSON.stringify(farm))}catch{if(!saveWarn){saveWarn=true;say('Tarayıcı kaydı kapalı. Oyun bu oturumda devam eder.')}}}
 function say(s){$('msg').textContent=s}

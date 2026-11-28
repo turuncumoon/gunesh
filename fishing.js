@@ -11,7 +11,7 @@ function clearCast(){clearTimeout(castTimer);clearTimeout(escapeTimer);lineOut=f
 function openPier(){bayCatch=null;showPier('Oltanı at. Şamandıra battığında misinayı çek.')}
 function showPier(note){
   clearCast();
-  modal('Koy iskelesi',note,[['Olta at',false,startCast],['Balık defteri',false,openBook]]);
+  modal('Koy iskelesi',note,[['Olta at',false,startCast],['Balık defteri',false,openBook],['Ada seferi',false,boatPanel]]);
 }
 function openBook(){
   clearCast();

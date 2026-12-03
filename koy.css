@@ -1,0 +1,48 @@
+:root{
+  --ink:#392e47;--violet:#584669;--plum:#493c58;
+  --paper:#fff9ee;--rule:#cfc2d2;--brass:#edc781;
+}
+body{
+  color:var(--ink);background-color:#e4d8ed;
+  background-image:radial-gradient(ellipse at 15% 0%,#f8e8eb 0,transparent 50%),linear-gradient(155deg,#f2e7f1,#d9cbe7);
+  min-height:100svh;font-family:"Trebuchet MS",system-ui,sans-serif;
+}
+main{max-width:1680px;margin:auto;padding:clamp(8px,1.25vw,22px)}
+header{gap:12px;padding:0 1px 12px}h1{font:600 clamp(1.6rem,3vw,2.8rem)/1 Georgia,serif;color:var(--ink);text-shadow:none;letter-spacing:-.045em}
+.brand .sun{width:42px;height:42px;border-radius:50% 50% 43% 43%;border:1px solid #8d748c;background:var(--plum);color:var(--brass);font-size:30px;box-shadow:inset 0 0 0 3px var(--plum),inset 0 0 0 4px #a5949c}
+.stats span,.stats span+span,#journal{color:var(--ink);border:1px solid var(--rule);border-radius:7px;background:#fff9f1;box-shadow:none}
+.stats #coins{background:#fff0cb;border-color:#d8bc82}
+.stats #bag{background:#fbf5f7}
+.scene{border:2px solid var(--plum);border-radius:14px;background:var(--plum);box-shadow:0 7px 18px #38244523}
+.map>canvas{image-rendering:auto}
+.rail{background:linear-gradient(160deg,#554862,#40364f);border-right:1px solid #786582;padding:12px 6px}
+.rail h2{color:#ffe4b6;font:600 1rem/1.25 Georgia,serif}
+button{border:1px solid #bdadbd;box-shadow:0 1px 1px #35233e18;color:var(--ink);border-radius:8px;background:var(--paper)}
+.rail button{color:#fff9ee;background:#665572;border:1px solid #86718e;box-shadow:none}
+.rail button:hover{background:#75627f}
+.rail button[aria-pressed=true]{color:#412e36;background:#f2cf91;border-color:#ffebb6}
+.petRail{border-color:#88728e}.petRail h2{font-size:clamp(.78rem,1.1vw,1rem)}
+.petRail button{padding:5px;text-align:center}.petRail button:disabled{opacity:.65}
+.categories{gap:0;background:#fffaf2;border:1px solid #bcaebf;border-radius:10px;box-shadow:0 2px 5px #392e470d;padding:4px}
+.categories summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:6px;color:var(--violet);padding:9px 13px}
+.categories summary::-webkit-details-marker{display:none}
+.categories summary::after{content:'+';font-size:1.1em;color:#816b84}
+.categories details[open] summary::after{content:'−'}
+.categories summary:hover,.categories details[open] summary{background:#eee3ed}
+.tag,#msg{background:#332c40ed;color:#fff7e2;border:1px solid #f0d4a777;border-radius:8px;font-weight:500}
+.note{color:#60516c}
+dialog{border:1px solid #aa90ae;border-radius:15px;background:#fff9f0;color:var(--ink);box-shadow:0 15px 65px #30233755}
+dialog::backdrop{background:#34283d99}
+@media(max-width:700px){
+  main{padding:6px}header{padding-bottom:7px;align-items:center}.brand .sun{display:none}
+  .rail{padding:6px 3px}.rail h2{font-size:.78rem}.petRail button{padding:4px 2px}
+  .categories summary{padding:7px}.scene{border-radius:10px}#msg{border-radius:0}
+}
+
+.homeTools{display:none}
+.indoors .homeTools{display:flex;position:absolute;top:8px;left:8px;gap:4px}
+.indoors .homeTools #dresser{position:static}
+#loom{background:#fff0d5}
+#rugPreview{width:100%;height:auto;aspect-ratio:44/15;min-height:0;border-radius:7px;cursor:default}
+#rugPreview[hidden],#panel:has(#rugPreview:not([hidden])) #portrait{display:none}
+#panel:has(#rugPreview:not([hidden])){width:min(450px,92vw)}

@@ -1,4 +1,5 @@
 const trails={
+  pier:{name:'Koy iskelesi',action:'Olta at',x:335,y:222},
   orchard:{name:'Karavan bahçesi',action:'Dikim yerleri',x:355,y:246},
   island:{name:'Sedef Adası',action:'Ada defteri',x:360,y:255},
   vines:{name:'Bağ terasları',action:'Bağ tezgâhı',x:341,y:247},
@@ -7,6 +8,8 @@ const trails={
 let trail=null,homeSpot=null;
 const scenery=new Map();
 function travel(id){
+  if(trail==='pier')clearCast();
+  document.body.classList.toggle('atPier',id==='pier');$('pierLog').open=false;
   if(id&&!trail)homeSpot={x:player.x,y:player.y};
   trail=id;target=null;job=null;keys.clear();moving=false;hover=-1;
   Object.assign(player,id?{x:id==='orchard'?185:360,y:281}:homeSpot,{dir:'down'});
@@ -17,7 +20,7 @@ function travel(id){
   say(id?trails[id].name+' · '+(id==='orchard'?'Boş toprak halkasına dokun ve fidanını seç.':id==='island'?'Kumda parlayan üç noktayı ara.':id==='vines'?'Üzüm toplamak için tezgâha yaklaş.':'Gemilere yol göstermek için merceği ayarla.'):'Çiftliğine döndün.');
   canvas.focus({preventScroll:true})
 }
-function visitStation(){if(trail==='orchard'){orchardList();return}if(trail==='island'){islandBook();return}const station=trails[trail];target={x:station.x,y:station.y};job=trail==='vines'?vineStand:lensPanel}
+function visitStation(){if(trail==='pier'){fishAction();return}if(trail==='orchard'){orchardList();return}if(trail==='island'){islandBook();return}const station=trails[trail];target={x:station.x,y:station.y};job=trail==='vines'?vineStand:lensPanel}
 function vineStand(note=''){
   const v=farm.voyage,ripe=farm.day>=v.nextGrape;
   modal('Bağ tezgâhı',(note?note+' ':'')+v.grapes+' salkım · '+v.juice+' şişe şıra. '+(ripe?'Asmalar hasada hazır.':'Sonraki hasat '+v.nextGrape+'. gün.')+(v.press?' Şıra '+v.press+'. gün hazır.':''),[
@@ -68,7 +71,7 @@ function trailBackdrop(id){
   for(let i=0;i<63;i++)flowers(i*67%720,263+i*39%94,['#fff2c8','#df9caa','#c4acda'][i%3]);
   g=prior;scenery.set(id,background);return background
 }
-function paintTrail(t){
+function paintTrail(t){if(trail==='pier'){drawPier(t);return}
   if(trail==='orchard'){orchardScene(t);return}
   if(trail==='island'){drawIsland(t);return}
   g.drawImage(trailBackdrop(trail),0,0);

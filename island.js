@@ -36,7 +36,7 @@ function approachShore(i){
     s.spots.push(i);if(!s.album.includes(item))s.album.push(item);
     const complete=!s.reward&&s.album.length===finds.length;
     if(complete)s.reward=true;
-    farm.coins+=3;save();say(finds[item][0]+' buldun! +3 akçe. '+(complete?'Sedef rafın evinde hazır.':s.album.length+'/6 keşif.'))
+    farm.coins+=3;farm.pottery.clay++;save();say(finds[item][0]+' buldun! +1 kil ve 3 akçe. '+(complete?'Sedef rafın evinde hazır.':s.album.length+'/6 keşif.'))
   }
 }
 function searchShore(x,y){
@@ -55,21 +55,28 @@ function islandScenery(){
   if(scenery.has('island'))return scenery.get('island');
   const art=document.createElement('canvas');art.width=720;art.height=360;
   const prior=g;g=art.getContext('2d');
-  const skyTint=g.createLinearGradient(0,0,0,150);skyTint.addColorStop(0,'#a6cde1');skyTint.addColorStop(1,'#ffdec3');rect(0,0,720,360,skyTint);
-  oval(505,65,18,18,'#fff0c7');hill(120,11,'#aaaac1',4);hill(135,8,'#87a7ac',1);
-  rect(0,143,720,217,'#67bfc2');for(let i=0;i<600;i++)rect(i*97%720,149+i*23%95,2+i%7,1,'#b0dad0');
+  coastBackdrop(true);
   const coast=[];for(let x=0;x<=720;x+=4)coast.push([x,222+Math.round(10*Math.sin(x/83)+5*Math.cos(x/25))]);
-  for(const [offset,color] of [[-6,'#c2e5d6'],[-2,'#ffeed2'],[2,'#ebc79b']])poly([...coast.map(([x,y])=>[x,y+offset]),[720,360],[0,360]],color);
+  for(const [offset,color] of [[-15,'#9ed6c3'],[-9,'#b0dfc8'],[-6,'#c2e5d6'],[-2,'#ffeed2'],[2,'#ebc79b']])poly([...coast.map(([x,y])=>[x,y+offset]),[720,360],[0,360]],color);
   for(let i=0;i<1800;i++)rect(i*113%720,242+i*31%118,1+i%2,1,['#edc190','#f5d9ae','#dbb58e'][i%3]);
   for(const x of [60,125,596,660]){const y=195+x%12;poly([[x-24,y+16],[x-18,y],[x-4,y-13],[x+14,y-9],[x+26,y+15]],'#8b94a2');poly([[x-18,y],[x-4,y-13],[x+14,y-9],[x+4,y+2]],'#c7bfba')}
   oval(518,243,24,7,'#bbac96');oval(518,242,20,5,'#81c3be');oval(230,265,16,4,'#b19e9a');oval(227,263,12,3,'#d3c2ad');
+  for(const [x,y] of [[35,255],[94,312],[161,339],[273,327],[457,343],[621,271],[681,312]]){
+    duneTuft(x,y);duneTuft(x+7,y+2);beachStone(x+15,y+1,4,3)
+  }
+  beachStone(230,264,13,6);beachStone(241,266,5,3);
+  poly([[377,312],[391,305],[404,305],[396,309]],'#fbe1b3');
+  shellIcon(393,309,'#dc9e91');
+  beachStone(534,245,5,4);beachStone(503,240,3,2);
+  rect(511,242,9,1,'#cceadd');
   for(let i=0;i<25;i++)flowers((i*43)%720,337+i%14,['#efacbc','#fff0bd','#d4b1d3'][i%3]);
   for(let i=0;i<6;i++){const x=333+i*4,y=215+i*3;rect(x,y,18,4,'#ba8c67');rect(x,y,17,1,'#ead1a0')}
   g=prior;scenery.set('island',art);return art
 }
 function drawIsland(t){
   g.drawImage(islandScenery(),0,0);
-  const y=211+Math.round(Math.sin(t*2));oval(325,y,14,4,'#8e695c');oval(325,y-2,12,2,'#ffdf9f');rect(325,y-21,1,19,'#97745b');poly([[324,y-19],[312,y-5],[324,y-5]],'#f29597');
+  for(let i=0;i<14;i++){const x=i*53,y=222+10*Math.sin(x/83)+5*Math.cos(x/25);coastWave(x,y-8,18,t)}
+  coastBoat(325,209+Math.round(Math.sin(t*1.8)));
   shoreSpots.forEach((p,i)=>{if(farm.island.spots.includes(i))return;
     const lift=Math.round(Math.sin(t*3+i)*2);rect(p.x-3,p.y-8+lift,7,1,'#fff9d2');rect(p.x,p.y-11+lift,1,7,'#fff9d2')
   });

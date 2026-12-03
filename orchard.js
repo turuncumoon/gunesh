@@ -20,7 +20,7 @@ function fruitValue(){return farm.orchard.basket.reduce((sum,n,i)=>sum+n*varieti
 function orchardList(){
   modal('Karavan bahçesi','Bir dikim yeri seç. Her türün ilk fidanı hediye, sonraki fidanları 8 akçe.',farm.orchard.beds.map((bed,i)=>[
     (i+1)+'. yer · '+(bed?varieties[bed.kind].name:'Boş'),false,()=>bedPanel(i)
-  ]))
+  ]).concat([['Çiçek tezgâhı',false,()=>flowerStand()]]))
 }
 function bedPanel(i){
   const o=farm.orchard,bed=o.beds[i];
@@ -40,6 +40,7 @@ function bedPanel(i){
   ])
 }
 function orchardTap(x,y){
+  if(x>=139&&x<=187&&y>=187&&y<=222){target={x:164,y:225};job=()=>flowerStand();return true}
   const i=farm.orchard.beds.findIndex((bed,i)=>{const p=bedPosition(i);return Math.abs(x-p.x)<=28&&y>=p.y-(bed?36:13)&&y<=p.y+9});
   if(i<0)return false;
   const p=bedPosition(i);target={x:p.x+15,y:p.y+4};job=()=>bedPanel(i);return true
@@ -64,7 +65,7 @@ function orchardScene(t){
     fence(207,209,25);paintCaravan();for(let i=0;i<45;i++)flowers(i*83%720,332+i%24,['#ffc0c9','#fff0ac','#be9fcf'][i%3]);
     g=prev;scenery.set('orchard',layer)
   }
-  g.drawImage(scenery.get('orchard'),0,0);
+  g.drawImage(scenery.get('orchard'),0,0);paintFlowerStand();
   farm.orchard.beds.forEach((bed,i)=>{
     const {x,y}=bedPosition(i);oval(x,y,23,8,'#a3966f');oval(x,y-1,21,6,'#c6a17a');
     if(!bed){rect(x-4,y-2,9,2,'#977658');rect(x-1,y-5,2,8,'#977658');return}

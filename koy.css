@@ -46,3 +46,7 @@ dialog::backdrop{background:#34283d99}
 #rugPreview{width:100%;height:auto;aspect-ratio:44/15;min-height:0;border-radius:7px;cursor:default}
 #rugPreview[hidden],#panel:has(#rugPreview:not([hidden])) #portrait{display:none}
 #panel:has(#rugPreview:not([hidden])){width:min(450px,92vw)}
+
+#toyForm:not([hidden]){clear:both;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 0}#toyName{font:inherit;padding:5px;width:14ch;border:1px solid #b59fb7;border-radius:6px}
+
+#callAway{display:none}.travel #callAway,.indoors #callAway{display:inline-flex}.petRail #callFarm{white-space:normal;background:#806280;color:white}

@@ -1,7 +1,11 @@
 const vegetables=[
   {id:'pepper',name:'Biber',seed:'pepperSeeds',stock:'peppers',days:3,buy:3,sell:5,color:'#e57b49'},
   {id:'cucumber',name:'Salatalık',seed:'cucumberSeeds',stock:'cucumbers',days:2,buy:2,sell:3,color:'#649858'},
-  {id:'aubergine',name:'Patlıcan',seed:'aubergineSeeds',stock:'aubergines',days:4,buy:4,sell:7,color:'#89608f'}
+  {id:'aubergine',name:'Patlıcan',seed:'aubergineSeeds',stock:'aubergines',days:4,buy:4,sell:7,color:'#89608f'},
+  {id:'carrot',name:'Havuç',seed:'carrotSeeds',stock:'carrots',days:2,buy:2,sell:4,color:'#ed974b'},
+  {id:'radish',name:'Turp',seed:'radishSeeds',stock:'radishes',days:2,buy:2,sell:3,color:'#dd6984'},
+  {id:'squash',name:'Kabak',seed:'squashSeeds',stock:'squashes',days:3,buy:3,sell:5,color:'#84aa66'},
+  {id:'corn',name:'Mısır',seed:'cornSeeds',stock:'corn',days:4,buy:4,sell:7,color:'#e7b64d'}
 ];
 const crops=[
   {id:'tomato',name:'Domates',seed:'seeds',stock:'fruit',days:3,buy:2,sell:4},
@@ -13,9 +17,13 @@ const varieties=[
   {name:'İncir',days:3,color:'#aa739f',leaf:'#82ad75',price:5},
   {name:'Limon',days:2,color:'#ffdb6d',leaf:'#82ae69',price:4},
   {name:'Nar',days:4,color:'#ed7a81',leaf:'#78a47d',price:7},
-  {name:'Şeftali',days:3,color:'#ffa98c',leaf:'#97b37a',price:6}
+  {name:'Şeftali',days:3,color:'#ffa98c',leaf:'#97b37a',price:6},
+  {name:'Mandalina',days:3,color:'#ff9b43',leaf:'#67996d',price:6},
+  {name:'Armut',days:3,color:'#d8ce6a',leaf:'#85ab74',price:5},
+  {name:'Kayısı',days:2,color:'#f6b176',leaf:'#93b576',price:4},
+  {name:'Kiraz',days:4,color:'#bf3956',leaf:'#71a17b',price:8}
 ];
-function bedPosition(i){return {x:203+i%4*100,y:254+Math.floor(i/4)*64}}
+function bedPosition(i){if(i>=8)return {x:i%2?616:90,y:i<10?254:318};return {x:203+i%4*100,y:254+Math.floor(i/4)*64}}
 function fruitValue(){return farm.orchard.basket.reduce((sum,n,i)=>sum+n*varieties[i].price,0)}
 function orchardList(){
   modal('Karavan bahçesi','Bir dikim yeri seç. Her türün ilk fidanı hediye, sonraki fidanları 8 akçe.',farm.orchard.beds.map((bed,i)=>[

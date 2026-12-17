@@ -1,8 +1,27 @@
 const follower={x:0,y:0,scene:null,facing:1,walking:false};
 function chooseCompanion(id){
-  if(!petData(id).bond||(id==='cat'&&farm.deliveries<3))return;
+  if((farm.companion!==id&&!petData(id).bond)||(id==='cat'&&farm.deliveries<3))return;
   farm.companion=farm.companion===id?null:id;follower.scene=null;
   save();$('panel').close();say(petData(id).name+(farm.companion?' gezmeye hazır!':' çiftlikteki yerine döndü.'))
+}
+function whistleMenu(){
+  modal('Hayvan çağır','Islıkla yanına çağırmak istediğin dostunu seç.',Object.keys(animalNames).map(id=>{
+    const locked=id==='cat'&&farm.deliveries<3;
+    return [petData(id).name+(locked?' · 3 teslimatta gelir':''),locked,()=>whistle(id)]
+  }))
+}
+function whistle(id){
+  if(id==='cat'&&farm.deliveries<3)return;
+  const scene=trail||(indoors?'house':'farm');
+  const alreadyHere=farm.companion===id&&follower.scene===scene;
+  const start=scene==='farm'?animalPosition(id,last/1000):{x:player.x<360?player.x+65:player.x-65,y:player.y};
+  farm.companion=id;
+  if(!alreadyHere){
+    follower.scene=null;updateFollower(0);
+    follower.x=Math.max(10,Math.min(710,start.x));follower.y=start.y;
+    updateFollower(0)
+  }
+  save();$('panel').close();say(petData(id).name+(alreadyHere?' zaten yanında.':' ıslığını duydu, yanına geliyor!'))
 }
 function walkBook(id){
   const visited=farm.walks[id]||[];

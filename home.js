@@ -78,3 +78,48 @@ function drawPlushForeground(){
     g.drawImage(roomPainting,0,0,720,360);g.restore()
   }
 }
+
+const plushFriends=[
+  {id:'bear',name:'Tarçın',kind:'Ayıcık',x:127,y:256,rx:67,ry:77,face:[79,172,90],action:'Sarıl',effect:'♥',ink:'#f094a7',note:'Yeşil fularının üstünde minik kalpler belirdi.'},
+  {id:'rabbit',name:'Pamuk',kind:'Tavşan',x:608,y:139,rx:35,ry:42,face:[574,90,68],action:'Ninni söyle',effect:'♪',ink:'#c6afea',note:'Uzun kulaklarının çevresinde ninninin notaları süzülüyor.'},
+  {id:'octopus',name:'Mercan',kind:'Ahtapot',x:558,y:273,rx:72,ry:55,face:[516,210,84],action:'Gıdıkla',effect:'○',ink:'#91dedf',note:'Kıvrık kollarının arasından renkli baloncuklar yükseliyor.'}
+];
+let plushRipple=null;
+function plushAt(x,y){
+  return plushFriends.find(p=>((x-p.x)/p.rx)**2+((y-p.y)/p.ry)**2<=1)
+}
+function plushPanel(p){
+  const name=farm.plushNames?.[p.id]||p.name;
+  modal(name,p.kind+' peluş · '+p.action.toLocaleLowerCase('tr')+' ya da ona bir isim seç.',[
+    [p.action,false,()=>{
+      $('panel').close();plushRipple={p,start:performance.now()};say(name+' · '+p.note)
+    }]
+  ]);
+  const form=$('toyForm'),input=$('toyName');form.hidden=false;input.value=name;
+  form.onsubmit=e=>{
+    e.preventDefault();const value=input.value.trim();
+    if(!value){input.focus();return}
+    farm.plushNames??={};farm.plushNames[p.id]=value.slice(0,24);
+    save();$('panel').close();say(p.kind+' peluşun yeni adı '+farm.plushNames[p.id]+'.')
+  };
+  if(roomPainting.naturalWidth){
+    const [x,y,w]=p.face,scale=roomPainting.naturalWidth/720;
+    $('portrait').getContext('2d').drawImage(roomPainting,x*scale,y*scale,w*scale,w*scale,0,0,48,48)
+  }
+}
+function drawPlushReaction(ms){
+  if(!plushRipple)return;
+  const u=(ms-plushRipple.start)/1700;
+  if(u>=1){plushRipple=null;return}
+  const {p}=plushRipple;
+  g.save();g.textAlign='center';g.font='bold 12px Georgia';g.lineWidth=2;
+  for(let i=0;i<5;i++){
+    const phase=u*1.3-i*.07;
+    if(phase<0||phase>1)continue;
+    g.globalAlpha=Math.min(1,phase*12,(1-phase)*5);
+    const x=p.x+(i-2)*9+Math.sin(phase*5+i)*4,y=p.y-p.ry*.45-phase*26;
+    g.strokeStyle='#655466';g.fillStyle=p.ink;
+    g.strokeText(p.effect,x,y);g.fillText(p.effect,x,y)
+  }
+  g.restore()
+}
